@@ -81,7 +81,8 @@ npm run build
 The GitHub Actions workflow runs on pushes and pull requests unless the only
 changed file is `README.md`. It can also be started manually with
 `workflow_dispatch`. Audit, lint, test, and dependency-update checks run in
-parallel. The production build starts only after all four checks succeed.
+parallel with a TruffleHog secret scan. The production build starts only after
+all five checks succeed.
 
 ```mermaid
 flowchart TD
@@ -91,14 +92,17 @@ flowchart TD
     trigger --> lint["Lint source code"]
     trigger --> test["Run automated tests"]
     trigger --> updates["Check dependency updates"]
+    trigger --> secrets["Scan for secrets"]
     manual --> audit
     manual --> lint
     manual --> test
     manual --> updates
+    manual --> secrets
     audit --> build{"All checks succeeded?"}
     lint --> build
     test --> build
     updates --> build
+    secrets --> build
     build -->|Yes| production["Build application"]
     build -->|No| skip["Build is skipped"]
 ```
