@@ -48,7 +48,7 @@ Available routes:
 | Build | `npm run build` | Removes `dist/`, then creates a production bundle in `dist/`. |
 | Start | `npm start` | Starts the Webpack development server and opens the application. |
 | Clean | `npm run clean` | Deletes the generated `dist/` directory. |
-| Lint | `npm run lint` | Runs ESLint against files in `src/`. |
+| Lint | `npm run lint` | Runs ESLint against files in `src/`, including checks for hard-coded passwords and recognizable credentials. |
 | Test | `npm test` | Runs the Node.js test files in `test/`. |
 | Audit | `npm run audit` | Checks dependencies for vulnerabilities and fails at critical severity or higher. |
 | Audit fix | `npm run audit:fix` | Attempts to apply compatible npm dependency security fixes. |
